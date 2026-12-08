@@ -1,0 +1,23 @@
+name: 'telecom_pulse'
+version: '1.0.0'
+profile: 'telecom_pulse'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  telecom_pulse:
+    silver:
+      +materialized: table
+      +schema: telecom_pulse_silver
+    gold:
+      +materialized: table
+      +schema: telecom_pulse_gold

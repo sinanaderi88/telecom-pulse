@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: cell_activity
+    description: "Cleaned and standardized cell-level telecom activity data."
+
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [cell_id, timestamp_ms, country_code]
+
+    columns:
+      - name: cell_id
+        data_tests:
+          - not_null
+
+      - name: timestamp_ms
+        data_tests:
+          - not_null
+
+      - name: country_code
+        data_tests:
+          - not_null
+
+      - name: event_time
+        data_tests:
+          - not_null
+
+      - name: sms_in
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: sms_out
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: call_in
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: call_out
+        data_tests:
+          - not_null
+          - non_negative
+
+      - name: internet_traffic
+        data_tests:
+          - not_null
+          - non_negative

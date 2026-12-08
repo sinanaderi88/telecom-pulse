@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: telecom_bronze
+    database: telecom_pulse_bronze
+    tables:
+      - name: cell_activity_raw
